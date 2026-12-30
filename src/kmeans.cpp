@@ -1,4 +1,4 @@
-#include <kmeans.hpp>
+#include "kmeans.hpp"
 #include <algorithm>
 #include <numeric>
 #include <vector> 
@@ -8,11 +8,6 @@
 using namespace std;
 typedef long long ll;
 
-struct KM{
-    vector<float> centroids;
-    vector<int> labels;
-    double inertia=numeric_limits<double>::infinity();
-};
 float dist(const float* vec1, const float* vec2, size_t dim){
     float ans=0;
     for(size_t i=0; i<dim; i++){
@@ -40,12 +35,7 @@ KM kmeans_once(const vector<float>& data, size_t dim, int k, int max_iters, unsi
         for(size_t p=0; p<n; p++){
             int lab=-1;
             float distance=numeric_limits<float>::infinity();
-            // vector<float> curr;
-            // for(size_t j=0; j<dim; j++) curr.push_back(data[p*dim+j]);
             for(int j=0; j<k; j++){
-                // vector<float> centr;
-                // for(int m=0; m<dim; m++) centr.push_back(result.centroids[j*dim+m]);
-                // float inert=dist(curr.data(),centr.data(),dim);
                 float inert=dist(data.data()+p*dim, result.centroids.data()+j*dim, dim);
                 if(inert<distance){
                     distance=inert;
