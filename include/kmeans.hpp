@@ -2,11 +2,10 @@
 #include <cstddef>
 #include <limits>
 #include <vector>
-using namespace std;
 struct KM{
-    vector<float> centroids;
-    vector<int> labels;
-    double inertia=numeric_limits<double>::infinity();
+    std::vector<float> centroids;
+    std::vector<int> labels;
+    double inertia=std::numeric_limits<double>::infinity();
 };
 
-KM kmeans(const vector<float>& data, size_t dim, int k,int max_iters=25, unsigned seed=0, int n_init=10);
+KM kmeans(const std::vector<float>& data, std::size_t dim, int k,int max_iters=25, unsigned seed=0, int n_init=10);

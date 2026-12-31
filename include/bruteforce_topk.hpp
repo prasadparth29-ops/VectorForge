@@ -3,6 +3,5 @@
 #include <string>
 #include <vector>
 #include "unique_ids.hpp"
-using namespace std;
 
-vector<pair<float,int>> topk(const unique_id& store, const vector<float>& query, size_t k, const string& metric); 
+std::vector<std::pair<float,int>> topk(const unique_id& store, const std::vector<float>& query, std::size_t k, const std::string& metric); 
