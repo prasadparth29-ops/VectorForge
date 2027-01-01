@@ -11,6 +11,7 @@ vector<pair<float,int>> topk(const unique_id& store, const vector<float>& query,
         else if(metric=="dot") vec.push_back({-1*dot(store.data.data()+i*store.dim, query.data(), store.dim),store.idx[i]});
         else vec.push_back({-1*cosine(store.data.data()+i*store.dim, query.data(), store.dim),store.idx[i]});
     }
+    k=min(k,vec.size());
     partial_sort(vec.begin(), vec.begin()+k, vec.end());
     vec.resize(k);
     return vec;

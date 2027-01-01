@@ -6,9 +6,8 @@
 #include <random>
 #include <stdexcept>
 using namespace std;
-typedef long long ll;
 
-float dist(const float* vec1, const float* vec2, size_t dim){
+float squaredL2(const float* vec1, const float* vec2, size_t dim){
     float ans=0;
     for(size_t i=0; i<dim; i++){
         float curr=vec1[i]-vec2[i];
@@ -36,7 +35,7 @@ KM kmeans_once(const vector<float>& data, size_t dim, int k, int max_iters, unsi
             int lab=-1;
             float distance=numeric_limits<float>::infinity();
             for(int j=0; j<k; j++){
-                float inert=dist(data.data()+p*dim, result.centroids.data()+j*dim, dim);
+                float inert=squaredL2(data.data()+p*dim, result.centroids.data()+j*dim, dim);
                 if(inert<distance){
                     distance=inert;
                     lab=j;
@@ -73,7 +72,7 @@ KM kmeans_once(const vector<float>& data, size_t dim, int k, int max_iters, unsi
         int lab=-1;
         float distance=numeric_limits<float>::infinity();
         for(int j=0; j<k; j++){
-            float inert=dist(data.data()+p*dim, result.centroids.data()+j*dim, dim);
+            float inert=squaredL2(data.data()+p*dim, result.centroids.data()+j*dim, dim);
             if(inert<distance){
                 distance=inert;
                 lab=j;
