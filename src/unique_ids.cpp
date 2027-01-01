@@ -5,9 +5,8 @@
 using namespace std;
 bool addvec(unique_id& store, int id, const vector<float>& vec){
     if(vec.size()!=store.dim) return false;
-    for(size_t i=0; i<store.idx.size(); i++){
-        if(store.idx[i]==id) return false;
-    }
+    if(store.st.find(id)!=store.st.end()) return false;
+    store.st.insert(id);
     store.idx.push_back(id);
     for(size_t i=0; i<store.dim; i++){
         store.data.push_back(vec[i]);
