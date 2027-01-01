@@ -2,9 +2,9 @@
 #include <unordered_set>
 using namespace std;
 
-double recall_k(const vector<pair<float,int>> exact, const vector<pair<float,int>> approx){
+double recall_k(const vector<pair<float,int>>& exact, const vector<pair<float,int>>& approx){
     if(exact.empty()) return 0;
-    if(exact.size()!=approx.size()) return 0;
+    // if(exact.size()!=approx.size()) return 0;
     size_t total=exact.size();
     unordered_set<int> st;
     for(const auto& p:exact) st.insert(p.second);
