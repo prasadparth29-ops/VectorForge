@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-
+#include "unique_ids.hpp"
 struct IVFidx{
     std::vector<float> centroids;
     std::vector<std::vector<size_t>> lists; 
