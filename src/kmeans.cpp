@@ -86,7 +86,7 @@ KM kmeans_once(const vector<float>& data, size_t dim, int k, int max_iters, unsi
     return result;
 }
 
-KM KMeans(const vector<float>& data, size_t dim, int k, int max_iters=25, unsigned seed=0, int n_init=10){
+KM KMeans(const vector<float>& data, size_t dim, int k, int max_iters, unsigned seed, int n_init){
     if(dim==0||data.empty()||data.size()%dim!=0) throw invalid_argument("bad data or dim");
     if(k<=0||(size_t)k>data.size()/dim||max_iters<1||n_init<1) throw invalid_argument("bad k, max_iters or n_init");
     KM ans;
